@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/submitPhotoLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background Image -->
+    <ImageView
+        android:id="@+id/imageViewBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_foreground"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription,ImageContrastCheck" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/textViewTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/submit_ugly_dog_title"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/imageViewDogPreview"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewDogPreview"
+        app:layout_constraintStart_toStartOf="@+id/imageViewDogPreview"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.6"
+        tools:ignore="TextSizeCheck" />
+
+    <!-- Dog Photo Preview ImageView -->
+    <ImageView
+        android:id="@+id/imageViewDogPreview"
+        android:layout_width="291dp"
+        android:layout_height="254dp"
+        android:background="#22000000"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.35"
+        tools:ignore="ContentDescription,ImageContrastCheck"
+        tools:src="@tools:sample/avatars" />
+
+    <!-- Choose Photo Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonChoosePhoto"
+        android:layout_width="225dp"
+        android:layout_height="55dp"
+        android:layout_marginTop="32dp"
+        android:text="@string/choose_photo"
+        app:cornerRadius="28dp"
+        app:layout_constraintEnd_toEndOf="@+id/imageViewDogPreview"
+        app:layout_constraintStart_toStartOf="@+id/imageViewDogPreview"
+        app:layout_constraintTop_toBottomOf="@+id/imageViewDogPreview" />
+
+    <!-- Upload & Submit Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonUploadPhoto"
+        android:layout_width="225dp"
+        android:layout_height="55dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/upload_photo"
+        app:cornerRadius="28dp"
+        app:layout_constraintEnd_toEndOf="@+id/buttonChoosePhoto"
+        app:layout_constraintStart_toStartOf="@+id/buttonChoosePhoto"
+        app:layout_constraintTop_toBottomOf="@+id/buttonChoosePhoto" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

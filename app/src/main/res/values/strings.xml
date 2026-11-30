@@ -1,4 +1,16 @@
 <resources>
     <string name="app_name">UglyDogApp</string>
     <string name="register">Register</string>
+    <string name="title_activity_home_screen">home_screen</string>
+    <string name="ugly_dog_app">Ugly Dog App</string>
+    <string name="submit_photo">Submit an Ugly Dog</string>
+    <string name="browse_dogs">Browse Ugly Dogs</string>
+    <string name="leaderboard">Ugliest Dog Leaderboard</string>
+    <string name="choose_photo">Choose Photo</string>
+    <string name="upload_photo">Upload &amp; Submit</string>
+    <string name="submit_ugly_dog_title">Submit Your Ugly Dog</string>
+    <string name="login">login</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="welcome_to_the_ugly_dog_app">Welcome to the Ugly Dog App!</string>
 </resources>
