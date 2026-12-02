@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectRunConfigurationManager">
+    <configuration default="false" name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="UglyDogApp.app" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="STARTUP_PROFILING_ENABLED" value="false" />
+      <option name="ALT_STARTUP_MAIN_CLASS" value="" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="DEFAULT_ACTIVITY_RULE" value="true" />
+      <option name="MODE" value="default_activity" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="INVERT_COMPATIBLE_DEVICES" value="false" />
+      <option name="SELECTED_MATRIX_CONFIGURATION_ID" value="0" />
+      <option name="SELECTED_MATRIX_VARIANT_ID" value="" />
+      <option name="SELECTED_TECHNOLOGY_ID" value="" />
+      <option name="ATTACH_SANDBOX_DEFAULT" value="true" />
+      <option name="TARGET_SELECTION_MODE" value="SHOW_DIALOG" />
+      <option name="PREFERRED_AVD" value="" />
+      <option name="USE_LAST_SELECTED_DEVICE" value="true" />
+      <option name="PREFERRED_AVD_SNAPSHOT" value="" />
+      <option name="METHOD" value="2" />
+      <option name="GROUP_NAME" value="" />
+      <option name="TEST_TYPE" value="TEST_CLASS" />
+      <option name="BROADCAST_TEST_ACTION" value="" />
+      <option name="EXPORT_PROFILE" value="false" />
+      <option name="IS_BASIC_PROFILE" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="WORKING_DIR" value="" />
+      <option name="TARGET_SELECTION_MODE" value="SHOW_DIALOG" />
+      <option name="PREFERRED_AVD" value="" />
+      <option name="USE_LAST_SELECTED_DEVICE" value="true" />
+      <option name="PREFERRED_AVD_SNAPSHOT" value="" />
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_NOOP_APK_INSTALLER" value="true" />
+      <option name="FORCE_STUDIO_RUN" value="false" />
+      <option name="USE_SELECTED_DEVICE" value="true" />
+      <option name="PREFERRED_AVD" value="" />
+      <option name="SELECTED_MATRIX_CONFIGURATION_ID" value="0" />
+      <option name="SELECTED_MATRIX_VARIANT_ID" value="" />
+      <option name="SELECTED_TECHNOLOGY_ID" value="" />
+      <option name="INCLUDE_TEXT_IN_SHELL" value="ZonedApp" />
+      <option name="DEBUGGER_TYPE" value="Auto" />
+      <option name="AUTO_SELECT_REAL_PACKAGE" value="false" />
+      <option name="DEPLOY_LIVE_MAP" value="false" />
+      <option name="DEPLOY_APK_FROM_BUNDLE_PATH" value="" />
+      <option name="DEPLOY_HAS_TEST_Harness" value="false" />
+      <option name="DEPLOY_OPTIONS" value="" />
+      <method v="Make" />
+    </configuration>
+  </component>
+</project>
