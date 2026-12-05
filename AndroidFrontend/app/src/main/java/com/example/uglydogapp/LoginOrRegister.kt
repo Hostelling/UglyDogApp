@@ -56,12 +56,14 @@ class LoginOrRegister : ComponentActivity() {
             "$BASE/login",
             jsonBody,
             { response ->
+                android.util.Log.d("BackendConnection", "Success: $response")
                 val name = response.optString("name", email)
                 Toast.makeText(this, "Welcome $name", Toast.LENGTH_SHORT).show()
                 startActivity(Intent(this, HomeScreenActivity::class.java))
                 finish()
             },
             { error ->
+                android.util.Log.e("BackendConnection", "Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
         )
