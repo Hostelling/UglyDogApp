@@ -21,6 +21,7 @@ class LoginOrRegister : ComponentActivity() {
     private lateinit var usernameInput: EditText
     private lateinit var passwordInput: EditText
     private lateinit var loginButton: Button
+    private lateinit var registerButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,6 +34,7 @@ class LoginOrRegister : ComponentActivity() {
         usernameInput = findViewById(R.id.editTextText)
         passwordInput = findViewById(R.id.editTextTextPassword)
         loginButton = findViewById(R.id.button)
+        registerButton = findViewById(R.id.button4)
 
         loginButton.setOnClickListener {
             val email = usernameInput.text.toString().trim()
@@ -42,6 +44,17 @@ class LoginOrRegister : ComponentActivity() {
                 Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
             } else {
                 login(email, password)   // <- the real server call
+            }
+        }
+
+        registerButton.setOnClickListener {
+            val email = usernameInput.text.toString().trim()
+            val password = passwordInput.text.toString()
+
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+            } else {
+                register(email, password)
             }
         }
     }
@@ -64,6 +77,27 @@ class LoginOrRegister : ComponentActivity() {
             },
             { error ->
                 android.util.Log.e("BackendConnection", "Error: ${error.message}", error)
+                Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
+            }
+        )
+        Volley.newRequestQueue(this).add(request)
+    }
+
+    private fun register(email: String, password: String) {
+        val jsonBody = JSONObject().apply {
+            put("email", email)
+            put("password", password)
+        }
+        val request = JsonObjectRequest(
+            Request.Method.POST,
+            "$BASE/register",
+            jsonBody,
+            { response ->
+                android.util.Log.d("BackendConnection", "Register Success: $response")
+                Toast.makeText(this, "Registration Successful! Please login.", Toast.LENGTH_LONG).show()
+            },
+            { error ->
+                android.util.Log.e("BackendConnection", "Register Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
         )

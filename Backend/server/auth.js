@@ -91,6 +91,30 @@ function login(db) {
   }
 }
 
+function register(db) {
+  return async function registerHandler(ctx) {
+    const body = requireObjectBody(ctx);
+    const email = requireString(body.email, 'email');
+    const password = requireString(body.password, 'password');
+    const name = body.name || email.split('@')[0];
+
+    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+    if (existing) {
+      ctx.status = 400;
+      ctx.body = { error: 'EMAIL_EXISTS', message: 'User already exists with this email.' };
+      return;
+    }
+
+    const passwordHash = bcrypt.hashSync(password, 10);
+    const result = db.prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)').run(name, email, passwordHash);
+    const userId = result.lastInsertRowid;
+
+    const token = createSession(db, userId);
+    setSessionCookie(ctx, token);
+    ctx.body = { id: userId, name, email };
+  }
+}
+
 module.exports = {
   SESSION_COOKIE,
   verifyCredentials,
@@ -100,4 +124,5 @@ module.exports = {
   clearSessionCookie,
   requireAuth,
   login,
+  register,
 };
