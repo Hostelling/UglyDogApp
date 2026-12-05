@@ -40,10 +40,19 @@ class LoginOrRegister : ComponentActivity() {
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
-            } else {
-                login(email, password)   // <- the real server call
+            when {
+                email.isEmpty() || password.isEmpty() -> {
+                    Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+                }
+                email.length < 3 || email.length > 50 -> {
+                    Toast.makeText(this, "Username must be 3-50 characters", Toast.LENGTH_SHORT).show()
+                }
+                password.length < 6 || password.length > 20 -> {
+                    Toast.makeText(this, "Password must be 6-20 characters", Toast.LENGTH_SHORT).show()
+                }
+                else -> {
+                    login(email, password)
+                }
             }
         }
 
@@ -51,10 +60,19 @@ class LoginOrRegister : ComponentActivity() {
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
-            } else {
-                register(email, password)
+            when {
+                email.isEmpty() || password.isEmpty() -> {
+                    Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+                }
+                email.length < 3 || email.length > 50 -> {
+                    Toast.makeText(this, "Username must be 3-50 characters", Toast.LENGTH_SHORT).show()
+                }
+                password.length < 6 || password.length > 20 -> {
+                    Toast.makeText(this, "Password must be 6-20 characters", Toast.LENGTH_SHORT).show()
+                }
+                else -> {
+                    register(email, password)
+                }
             }
         }
     }
@@ -94,7 +112,10 @@ class LoginOrRegister : ComponentActivity() {
             jsonBody,
             { response ->
                 android.util.Log.d("BackendConnection", "Register Success: $response")
-                Toast.makeText(this, "Registration Successful! Please login.", Toast.LENGTH_LONG).show()
+                val name = response.optString("name", email)
+                Toast.makeText(this, "Registered & logged in! Welcome $name", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, HomeScreenActivity::class.java))
+                finish()
             },
             { error ->
                 android.util.Log.e("BackendConnection", "Register Error: ${error.message}", error)

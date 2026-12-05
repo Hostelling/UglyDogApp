@@ -10,7 +10,6 @@ function createApp(db) {
   const requireAuth = auth.requireAuth(db);
 
   router.post('/login', auth.login(db));
-  router.post('/register', auth.register(db));
 
   router.post('/logout', requireAuth, async (ctx) => {
     auth.destroySession(db, ctx.state.sessionToken);

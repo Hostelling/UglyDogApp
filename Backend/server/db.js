@@ -15,7 +15,8 @@ function openDatabase(filename = process.env.DB_PATH || DEFAULT_DB_PATH) {
   if (filename !== ':memory:') {
     db.pragma('journal_mode = WAL');
   }
-  db.exec(fs.readFileSync(SCHEMA_PATH, 'utf8'));
+  const schema = fs.readFileSync(SCHEMA_PATH, 'utf8');
+  db.exec(schema);
   return db;
 }
 

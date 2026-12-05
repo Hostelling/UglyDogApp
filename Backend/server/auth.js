@@ -12,9 +12,9 @@ const hashToken = (token) => crypto.createHash('sha256').update(token).digest('h
 
 // Returns the user for a correct email and password, otherwise null.
 async function verifyCredentials(db, email, password) {
-  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+  const user = db.prepare('SELECT id, email, password_hash FROM users WHERE email = ?').get(email);
   const matches = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
-  return user && matches ? { id: user.id, name: user.name, email: user.email } : null;
+  return user && matches ? { id: user.id, email: user.email } : null;
 }
 
 // Creates a new session for the user, deleting any expired sessions first. Returns the new session token.
@@ -58,7 +58,7 @@ function requireAuth(db) {
 
     const user = db
       .prepare(
-        `SELECT u.id, u.name, u.email
+        `SELECT u.id, u.email
            FROM sessions s
            JOIN users u ON u.id = s.user_id
           WHERE s.token_hash = ? AND s.expires_at > ?`
@@ -87,7 +87,7 @@ function login(db) {
 
     const token = createSession(db, user.id);
     setSessionCookie(ctx, token);
-    ctx.body = { id: user.id, name: user.name, email: user.email };
+    ctx.body = { id: user.id, email: user.email };
   }
 }
 
@@ -96,22 +96,21 @@ function register(db) {
     const body = requireObjectBody(ctx);
     const email = requireString(body.email, 'email');
     const password = requireString(body.password, 'password');
-    const name = body.name || email.split('@')[0];
 
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
-    if (existing) {
+    const existingUser = db.prepare('SELECT email FROM users WHERE email = ?').get(email);
+    if (existingUser) {
       ctx.status = 400;
       ctx.body = { error: 'EMAIL_EXISTS', message: 'User already exists with this email.' };
       return;
     }
 
-    const passwordHash = bcrypt.hashSync(password, 10);
-    const result = db.prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)').run(name, email, passwordHash);
-    const userId = result.lastInsertRowid;
+    const passwordHash = await bcrypt.hash(password, 10);
+    const result = db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)').run(email, passwordHash);
 
+    const userId = Number(result.lastInsertRowid);
     const token = createSession(db, userId);
     setSessionCookie(ctx, token);
-    ctx.body = { id: userId, name, email };
+    ctx.body = { id: userId, email };
   }
 }
 
