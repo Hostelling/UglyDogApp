@@ -22,7 +22,8 @@
     "koa": "^2.16.4",
     "koa-bodyparser": "^4.4.1",
     "koa-mount": "^4.2.0",
-    "koa-static": "^5.0.0"
+    "koa-static": "^5.0.0",
+    "multer": "^2.5.0"
   },
   "devDependencies": {
     "jest": "^30.5.2"
