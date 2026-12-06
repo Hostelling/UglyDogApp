@@ -20,7 +20,7 @@ class HomeScreenActivity : ComponentActivity() {
         }
 
         browseButton.setOnClickListener {
-            Toast.makeText(this, "Opening Browse Ugly Dogs...", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, BrowseUglyDogsActivity::class.java))
         }
 
         leaderboardButton.setOnClickListener {

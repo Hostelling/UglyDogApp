@@ -97,7 +97,13 @@ class LoginOrRegister : ComponentActivity() {
                 android.util.Log.e("BackendConnection", "Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
-        )
+        ).apply {
+            retryPolicy = com.android.volley.DefaultRetryPolicy(
+                15000,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+            )
+        }
         Volley.newRequestQueue(this).add(request)
     }
 
@@ -121,12 +127,29 @@ class LoginOrRegister : ComponentActivity() {
                 android.util.Log.e("BackendConnection", "Register Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
-        )
+        ).apply {
+            retryPolicy = com.android.volley.DefaultRetryPolicy(
+                15000,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+            )
+        }
         Volley.newRequestQueue(this).add(request)
     }
 
-    private fun errorMessage(err: VolleyError): String =
-        err.networkResponse?.data
-            ?.let { runCatching { JSONObject(String(it)).getString("message") }.getOrNull() }
-            ?: "Couldn't reach the server"
+    private fun errorMessage(err: VolleyError): String {
+        val serverMsg = err.networkResponse?.data
+            ?.let { runCatching { JSONObject(String(it)).optString("message").takeIf { m -> m.isNotEmpty() } }.getOrNull() }
+        if (!serverMsg.isNullOrEmpty()) return serverMsg
+
+        return when (err) {
+            is com.android.volley.TimeoutError -> "Connection timed out. Please ensure the backend server is running at $BASE."
+            is com.android.volley.NoConnectionError -> "No internet connection or server unreachable."
+            is com.android.volley.NetworkError -> "Network error. Please check your connection."
+            is com.android.volley.AuthFailureError -> "Authentication failure."
+            is com.android.volley.ServerError -> "Server error. Please try again later."
+            is com.android.volley.ParseError -> "Parsing error."
+            else -> err.message ?: "Couldn't reach the server"
+        }
+    }
 }

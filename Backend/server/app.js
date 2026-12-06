@@ -10,6 +10,7 @@ function createApp(db) {
   const requireAuth = auth.requireAuth(db);
 
   router.post('/login', auth.login(db));
+  router.post('/register', auth.register(db));
 
   router.post('/logout', requireAuth, async (ctx) => {
     auth.destroySession(db, ctx.state.sessionToken);
@@ -20,6 +21,12 @@ function createApp(db) {
   router.get('/me', requireAuth, async (ctx) => {
     ctx.body = { user: ctx.state.user };
   });
+
+  app.use(async (ctx, next) => {
+  console.log(`Received ${ctx.method} ${ctx.path}`);
+  await next();
+  console.log(`Finished ${ctx.method} ${ctx.path} with ${ctx.status}`);
+});
 
   app.use(errorHandler);
   app.use(

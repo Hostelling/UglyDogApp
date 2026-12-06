@@ -13,4 +13,6 @@
     <string name="username">Username</string>
     <string name="password">Password</string>
     <string name="welcome_to_the_ugly_dog_app">Welcome to the Ugly Dog App!</string>
+    <string name="which_dog_more_ugly">Which dog is more Ugly</string>
+    <string name="uglier">Uglier</string>
 </resources>
