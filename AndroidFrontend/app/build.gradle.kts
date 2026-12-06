@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.uglydogapp"
+    layout.buildDirectory.set(file("build6"))
     compileSdk {
         version = release(37)
     }
@@ -49,6 +50,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("com.google.android.material:material:1.14.0")
     implementation("com.android.volley:volley:1.2.1")
+    implementation("com.squareup.picasso:picasso:2.8")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

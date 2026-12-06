@@ -50,14 +50,6 @@
             android:theme="@style/Theme.UglyDogApp"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Browse Ugly Dogs Activity -->
-        <activity
-            android:name=".BrowseUglyDogsActivity"
-            android:exported="false"
-            android:label="@string/browse_dogs"
-            android:theme="@style/Theme.UglyDogApp"
-            android:windowSoftInputMode="adjustResize" />
-
     </application>
 
 </manifest>

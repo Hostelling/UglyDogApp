@@ -11,8 +11,12 @@
     <string name="submit_ugly_dog_title">Submit Your Ugly Dog</string>
     <string name="login">login</string>
     <string name="username">Username</string>
+    <string name="email">Email</string>
     <string name="password">Password</string>
+    <string name="logout">Logout</string>
     <string name="welcome_to_the_ugly_dog_app">Welcome to the Ugly Dog App!</string>
+    <string name="hint_email">Enter your email</string>
+    <string name="hint_password">Enter your password</string>
     <string name="which_dog_more_ugly">Which dog is more Ugly</string>
     <string name="uglier">Uglier</string>
 </resources>

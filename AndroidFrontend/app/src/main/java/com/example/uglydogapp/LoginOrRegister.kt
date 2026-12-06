@@ -13,7 +13,7 @@ import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
 
-const val BASE = "http://10.0.2.2:3001/api"
+const val BASE = "http://localhost:3001/api"
 
 class LoginOrRegister : ComponentActivity() {
 
@@ -37,6 +37,7 @@ class LoginOrRegister : ComponentActivity() {
         registerButton = findViewById(R.id.button4)
 
         loginButton.setOnClickListener {
+            android.util.Log.d("LoginOrRegister", "Login button clicked")
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
@@ -57,6 +58,7 @@ class LoginOrRegister : ComponentActivity() {
         }
 
         registerButton.setOnClickListener {
+            android.util.Log.d("LoginOrRegister", "Register button clicked")
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
