@@ -44,7 +44,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.25"
         tools:ignore="ImageContrastCheck,ContentDescription"
-        tools:src="@tools:sample/avatars" />
+        tools:src="@drawable/dog_home_screen" />
 
     <com.google.android.material.button.MaterialButton
         app:cornerRadius="28dp"
