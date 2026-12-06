@@ -19,6 +19,28 @@ The `users` table contains an internal ID, an email, and a bcrypt password
 hash; the password itself is never stored. On startup, existing accounts and
 sessions are cleared when replacing the previous schema.
 
+Photo display history is stored per user in `photo_views`. A missing history
+row means that photo has not been shown to that user, so the queue can put
+unseen photos first and then previously shown photos from oldest to newest:
+
+```sql
+SELECT p.id, p.filename, p.mime_type
+  FROM photos AS p
+  LEFT JOIN photo_views AS v
+    ON v.photo_id = p.id AND v.user_id = ?
+ ORDER BY (v.last_shown_at IS NOT NULL), v.last_shown_at, p.id;
+```
+
+When photos are sent to a user, insert or update their `photo_views` rows with
+the current Unix time in milliseconds:
+
+```sql
+INSERT INTO photo_views (user_id, photo_id, last_shown_at)
+VALUES (?, ?, ?)
+ON CONFLICT (user_id, photo_id)
+DO UPDATE SET last_shown_at = excluded.last_shown_at;
+```
+
 ## Authentication API
 
 All routes are under `/api` and exchange JSON. Login and registration are the
@@ -38,7 +60,7 @@ server stores only a SHA-256 hash of the session token.
 
 ```
 server/
-  schema.sql   user credentials and server-side sessions tables
+  schema.sql   users, sessions, photos, votes, and per-user photo-view history
   db.js        opens SQLite and applies the schema
   auth.js      password verification, sessions, and auth middleware
   validation.js
