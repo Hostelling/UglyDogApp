@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.uglydogapp"
-    layout.buildDirectory.set(file("build10"))
+    layout.buildDirectory.set(file("build13"))
     compileSdk {
         version = release(37)
     }
