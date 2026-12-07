@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.android.volley.Request
 import com.android.volley.toolbox.JsonArrayRequest
+import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
 import com.squareup.picasso.Picasso
 import org.json.JSONObject
@@ -47,7 +48,7 @@ class BrowseUglyDogsActivity : ComponentActivity() {
     private fun fetchDogPair() {
         val request = JsonArrayRequest(
             Request.Method.GET,
-            "$BASE/dogs",
+            "$BASE/pets",
             null,
             { response ->
                 if (response.length() >= 2) {
@@ -84,7 +85,39 @@ class BrowseUglyDogsActivity : ComponentActivity() {
     }
 
     private fun voteUglier(winnerId: String, loserId: String) {
-        Toast.makeText(this, "Vote recorded! Loading next pair...", Toast.LENGTH_SHORT).show()
-        fetchDogPair()
+        val winner = winnerId.toLongOrNull()
+        val loser = loserId.toLongOrNull()
+        if (winner == null || loser == null) {
+            Toast.makeText(this, "Couldn't record that vote.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val body = JSONObject().apply {
+            put("winnerId", winner)
+            put("loserId", loser)
+        }
+        val request = JsonObjectRequest(
+            Request.Method.POST,
+            "$BASE/pets/vote",
+            body,
+            {
+                Toast.makeText(this, "Vote recorded! Loading next pair...", Toast.LENGTH_SHORT).show()
+                fetchDogPair()
+            },
+            { error ->
+                Toast.makeText(
+                    this,
+                    "Failed to record vote: ${error.message ?: "Server error"}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        ).apply {
+            retryPolicy = com.android.volley.DefaultRetryPolicy(
+                15000,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                com.android.volley.DefaultRetryPolicy.DEFAULT_BACKOFF_MULT
+            )
+        }
+        Volley.newRequestQueue(this).add(request)
     }
 }

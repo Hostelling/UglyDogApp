@@ -13,7 +13,7 @@ import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
 import org.json.JSONObject
 
-const val BASE = "http://localhost:3001/api"
+const val BASE = "http://10.0.2.2:3001/api"
 
 class LoginOrRegister : ComponentActivity() {
 
@@ -37,7 +37,6 @@ class LoginOrRegister : ComponentActivity() {
         registerButton = findViewById(R.id.button4)
 
         loginButton.setOnClickListener {
-            android.util.Log.d("LoginOrRegister", "Login button clicked")
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
@@ -46,7 +45,7 @@ class LoginOrRegister : ComponentActivity() {
                     Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
                 }
                 email.length < 3 || email.length > 50 -> {
-                    Toast.makeText(this, "Username must be 3-50 characters", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Email must be 3-50 characters", Toast.LENGTH_SHORT).show()
                 }
                 password.length < 6 || password.length > 20 -> {
                     Toast.makeText(this, "Password must be 6-20 characters", Toast.LENGTH_SHORT).show()
@@ -58,7 +57,6 @@ class LoginOrRegister : ComponentActivity() {
         }
 
         registerButton.setOnClickListener {
-            android.util.Log.d("LoginOrRegister", "Register button clicked")
             val email = usernameInput.text.toString().trim()
             val password = passwordInput.text.toString()
 
@@ -67,7 +65,7 @@ class LoginOrRegister : ComponentActivity() {
                     Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
                 }
                 email.length < 3 || email.length > 50 -> {
-                    Toast.makeText(this, "Username must be 3-50 characters", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Email must be 3-50 characters", Toast.LENGTH_SHORT).show()
                 }
                 password.length < 6 || password.length > 20 -> {
                     Toast.makeText(this, "Password must be 6-20 characters", Toast.LENGTH_SHORT).show()
@@ -84,7 +82,7 @@ class LoginOrRegister : ComponentActivity() {
             put("email", email)
             put("password", password)
         }
-        val request = JsonObjectRequest(
+        val request = object : JsonObjectRequest(
             Request.Method.POST,
             "$BASE/login",
             jsonBody,
@@ -99,7 +97,11 @@ class LoginOrRegister : ComponentActivity() {
                 android.util.Log.e("BackendConnection", "Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
-        ).apply {
+        ) {
+            override fun getHeaders(): Map<String, String> {
+                return mapOf("Connection" to "close")
+            }
+        }.apply {
             retryPolicy = com.android.volley.DefaultRetryPolicy(
                 15000,
                 com.android.volley.DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
@@ -114,7 +116,7 @@ class LoginOrRegister : ComponentActivity() {
             put("email", email)
             put("password", password)
         }
-        val request = JsonObjectRequest(
+        val request = object : JsonObjectRequest(
             Request.Method.POST,
             "$BASE/register",
             jsonBody,
@@ -129,7 +131,11 @@ class LoginOrRegister : ComponentActivity() {
                 android.util.Log.e("BackendConnection", "Register Error: ${error.message}", error)
                 Toast.makeText(this, errorMessage(error), Toast.LENGTH_LONG).show()
             }
-        ).apply {
+        ) {
+            override fun getHeaders(): Map<String, String> {
+                return mapOf("Connection" to "close")
+            }
+        }.apply {
             retryPolicy = com.android.volley.DefaultRetryPolicy(
                 15000,
                 com.android.volley.DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
